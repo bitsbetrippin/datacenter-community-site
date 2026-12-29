@@ -105,6 +105,42 @@ export interface NoiseRefLevel {
   sourceUrl: string
 }
 
+/**
+ * v2.0: one record per US state + DC for the Model Builder.
+ * Every field is sourced; `sources` values are fact ids (preferred) or https URLs.
+ * State averages only: county-level modeling is explicitly backlog.
+ */
+export interface StateRecord {
+  code: string
+  name: string
+  /** Effective commercial property tax rate as a decimal (largest city, Lincoln Institute). */
+  avgEffectivePropertyTaxRate: number
+  propertyTaxClass: string
+  propertyTaxNote: string
+  /** Does the state tax business tangible personal property (equipment)? */
+  taxesEquipmentBPP: 'yes' | 'no' | 'partial'
+  bppNote: string
+  /** Data center sales/use tax exemption status. */
+  dcSalesTaxExemption: 'yes' | 'no' | 'partial'
+  exemptionNote: string
+  /** cents per kWh, EIA monthly. */
+  residentialElecPrice: number
+  industrialElecPrice: number
+  /** Drives evaporative-cooling water modeling. */
+  climateZone: 'cool' | 'moderate' | 'hot-dry' | 'hot-humid'
+  doeZone: string
+  climateNote: string
+  dcMarketNote: string
+  legislationNote: string
+  sources: Record<string, string>
+}
+
+export interface StatesData {
+  asOf: string
+  methodology: Record<string, string>
+  states: StateRecord[]
+}
+
 export interface CaseStudy {
   id: string
   location: string

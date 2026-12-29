@@ -37,7 +37,8 @@ export function CaseStudies() {
           What actually happened in other communities
         </h1>
         <p className="mt-1 max-w-2xl text-ink-secondary">
-          Eleven documented cases: approvals, fights, reversals, and bans. For each one,
+          {caseStudies.length} documented cases: approvals, fights, reversals, recalls, and
+          bans, through the November 2026 ballot wave. For each one,
           the question that matters is not just what happened but why the community
           reacted the way it did.
         </p>

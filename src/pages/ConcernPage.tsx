@@ -71,6 +71,20 @@ export function ConcernPage() {
               {concern.id === 'taxes' && <EconomicCalculator />}
               {concern.id === 'jobs' && <JobsRoleMatrix />}
 
+              {['power', 'water', 'noise', 'taxes', 'jobs', 'landuse', 'construction'].includes(concern.id) && (
+                <p className="rounded-lg border border-[color:var(--color-hairline)] bg-brand-wash p-3 text-sm text-brand-deep">
+                  Want the full picture for your state?{' '}
+                  <Link
+                    to={`/tools?focus=${concern.id === 'landuse' || concern.id === 'construction' ? 'land' : concern.id}`}
+                    className="font-semibold underline underline-offset-2 hover:opacity-80"
+                  >
+                    Open this topic in the Model Builder
+                  </Link>{' '}
+                  to pick your state and facility design and see every answer, including
+                  state-average tax treatment, update together.
+                </p>
+              )}
+
               {explainer && (
                 <section>
                   <h2 className="text-lg font-bold text-ink">{explainer.title}</h2>

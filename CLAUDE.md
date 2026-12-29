@@ -1,9 +1,10 @@
 # CLAUDE.md: agent onboarding for this repository
 
-You are working on "Data Centers, Answered With Data" (v1.0), a BitsBeTrippin
+You are working on "Data Centers, Answered With Data" (v2.0), a BitsBeTrippin
 project built with Claude support. Read this file fully before changing
-anything. Companion docs: `docs/REQUIREMENTS.md` (what this site must be) and
-`docs/INTEGRATION.md` (how to integrate it into bitsbetrippin.io).
+anything. Companion docs: `docs/REQUIREMENTS.md` (what this site must be),
+`docs/INTEGRATION.md` (how it integrates with bitsbetrippin.io), and
+`docs/V2-UPDATE-BRIEF.md` (the v2.0 specification and standing workstreams).
 
 ## Non-negotiable rules
 
@@ -36,12 +37,22 @@ anything. Companion docs: `docs/REQUIREMENTS.md` (what this site must be) and
   localhost:5173/datacenters/. Do not remove the basename without also
   changing the Vite base and the deploy config.
 - All content is data: `src/content/*.json` (facts, concerns, faq, rumorfact,
-  explainers, pareto, case-studies, twin, bigpicture, playbook, noiselevels).
-  Pages are thin renderers over this layer. To change what the site says,
-  change the JSON; to change how it looks, change components.
+  explainers, pareto, case-studies, twin, bigpicture, playbook, noiselevels,
+  states, meta). Pages are thin renderers over this layer. To change what the
+  site says, change the JSON; to change how it looks, change components.
+- `states.json` (v2.0) is the sourced 51-jurisdiction dataset behind the
+  Model Builder: property tax rates (Lincoln Institute), BPP treatment (Tax
+  Foundation), sales tax exemption status (NTU 2026), EIA electricity prices,
+  DOE climate zones. The validator enforces completeness, bounds, and source
+  resolution. Tax outputs are state averages by design; county-level data is
+  backlog. `meta.json` carries lastReviewed (shown site-wide) and the home
+  page's whatsNew fact ids.
 - Interactive tools (`src/components/tools/`) embed sourced constants with
   methodology accordions; if you change a constant, update its methodology
-  text and the underlying fact record together.
+  text and the underlying fact record together. `ModelBuilder.tsx` is the
+  unified state-aware tool (the Tools page); the four v1 calculators remain
+  as concern-page embeds and must stay consistent with the builder's
+  constants.
 - Accessibility: 4-level font scale via `:root[data-fontscale]`, dark mode via
   `[data-theme="dark"]` (a selected palette, not an auto-flip), hover
   affordance ring on interactive elements, reduced-motion handling on
@@ -54,7 +65,11 @@ anything. Companion docs: `docs/REQUIREMENTS.md` (what this site must be) and
 - Fact records: prefer original sources over aggregators; write `caveats`
   honestly; use tier per the hierarchy (government > academic > independent >
   industry > community) and never launder an industry claim upward.
-- Sources are re-verified quarterly (first due ~Nov 2026); this research
-  field moves fast. `linkcheck` pattern: HEAD/GET over facts.json URLs;
-  bot-blocked (403) news sites are usually fine.
+- Sources are re-verified quarterly (last review December 2026, next due
+  ~March 2027); this research field moves fast. Run
+  `node scripts/linkcheck.mjs` (HEAD/GET over facts.json URLs; bot-blocked
+  403s from news sites are usually fine), refresh fast movers (capacity
+  auctions, polls, BLS wages, Loudoun budget, company sustainability
+  reports, states.json exemption statuses), then bump meta.json
+  lastReviewed and states.json asOf.
 - Known open items are listed at the end of docs/REQUIREMENTS.md.

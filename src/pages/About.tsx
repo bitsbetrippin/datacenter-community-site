@@ -38,6 +38,20 @@ export function About() {
       </section>
 
       <section className="rounded-xl border border-[color:var(--color-hairline)] bg-surface p-5">
+        <h2 className="font-semibold text-ink">How we keep the data current</h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+          This field moves fast, so the fact base is re-verified on a quarterly cycle:
+          every source link is re-checked, fast-moving figures (capacity auctions, polls,
+          wage data, utility filings, company sustainability reports) are refreshed from
+          the newest editions, and new developments are added with the same sourcing rules.
+          The home page shows the date of the last review, and each fact record carries its
+          own publication date, so you can always judge freshness for yourself. The v2.0
+          review (December 2026) added 34 fact records, a 51-state tax and energy dataset,
+          and three new case studies from the November 2026 ballot wave.
+        </p>
+      </section>
+
+      <section className="rounded-xl border border-[color:var(--color-hairline)] bg-surface p-5">
         <h2 className="font-semibold text-ink">The integrity rules every page follows</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-secondary">
           <li>No unattributed statistics: every number links to its original source.</li>

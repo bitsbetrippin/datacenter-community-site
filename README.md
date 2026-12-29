@@ -1,6 +1,6 @@
 # Data Centers, Answered With Data
 
-**Current version: v1.2.2** · [Changelog](CHANGELOG.md) ·
+**Current version: v2.0.0** · [Changelog](CHANGELOG.md) ·
 **Live:** [bitsbetrippin.io/datacenters](https://www.bitsbetrippin.io/datacenters/) ·
 [Preview (workers.dev)](https://datacenter-community-site.bitsbetrippin.workers.dev/datacenters/)
 
@@ -26,21 +26,28 @@ were independently validated against the original project brief; see
 - **32 Rumor / Fact / Proof blocks**: the question as residents ask it, the
   honest answer, why people are concerned, what determines the outcome, and
   how to verify it yourself
-- **116 sourced fact records** from 7 research waves, browsable in the Source
-  Library with tier labels (government, academic, independent, industry,
-  community)
-- **4 interactive tools**: What-If facility designer, water simulator, noise
-  distance calculator, economic impact calculator, each with visible
-  methodology and honest caveats
+- **150 sourced fact records** from 9 research waves, browsable and searchable
+  in the Source Library with tier labels (government, academic, independent,
+  industry, community); re-verified quarterly (last review December 2026)
+- **The Model Builder**: pick any US state, size the facility, choose cooling
+  and power design, and watch land, electricity, water, noise, jobs, and
+  state-average tax revenue update together. Backed by a sourced 51-state
+  dataset (property tax rates, equipment/BPP tax treatment, data center sales
+  tax exemption status, EIA electricity prices, DOE climate zones), with the
+  math and caveats one click away and shareable URLs for any configuration.
+  County-level rates are on the roadmap; every tax output is labeled as a
+  state average. The v1 single-topic calculators remain embedded on their
+  concern pages.
 - **Facility tour**: a clickable campus map explaining what each component
   is, its community impact, mitigation, and how to monitor it
-- **11 case studies** of real communities (approved, fought, rejected,
-  banned) with why each community reacted the way it did
+- **14 case studies** of real communities (approved, fought, rejected,
+  recalled, banned), through the November 2026 ballot wave, with why each
+  community reacted the way it did
 - **Trade-offs page**: two-sided receives/accepts ledger, a user-weighted
   priorities scorecard, industrial-use comparison, and future-tech status
 - **Community playbook**: a commitment-dashboard model, 20 acceptance
   strategies with evidence and KPIs, and a 10-stage engagement timeline
-- **109-question FAQ**, searchable, every answer cited
+- **112-question FAQ**, searchable, every answer cited
 - **Reality Check**: popular claims from both directions tested against the
   evidence base
 - Accessibility: 4-level text-size control, dark mode, keyboard support,

@@ -59,10 +59,34 @@ Independent Verification.
 - Style rule: no em/en dashes anywhere in site content.
 - AI transparency notice stays on the home page.
 
+## v2.0 decisions of record (December 2026)
+
+- The four v1 calculators were unified into the state-aware Model Builder
+  (`docs/V2-UPDATE-BRIEF.md` is the governing spec). The v1 calculators
+  remain as concern-page embeds; their constants must stay consistent with
+  the builder's.
+- Tax modeling is STATE AVERAGE by explicit decision: Lincoln Institute
+  largest-city commercial effective rates as pre-incentive defaults, a 50%
+  year-1 equipment assessment proxy (Loudoun schedule), equipment revenue as
+  a range in partial-BPP states. County-level rates are backlog, per the
+  project owner ("county will be in the backlog").
+- Sales tax is rendered as a status (exempt / conditional / taxed), not a
+  dollar figure, because the state dataset carries no sales tax rates.
+- First quarterly re-verification completed December 2026 (wave 8): 34 facts
+  added, 14 updated, 5 dead URLs repaired, dependent content refreshed.
+
 ## Known open items (backlog)
 
-Audio noise tool with calibrated samples; Sankey diagrams (tax and water
-flows); GIS/interactive maps; hearing-transcript coding to upgrade the Pareto;
-live commitment-dashboard data (white-label); CRS R49057 retrieval; Prince
+County-level tax rates and jurisdiction-specific modeling (extend
+states.json with a counties layer; schema should not preclude it); state
+sales tax rates so the builder can show a one-time sales tax figure; audio
+noise tool with calibrated samples; Sankey diagrams (tax and water flows);
+GIS/interactive maps; hearing-transcript coding to upgrade the Pareto; live
+commitment-dashboard data (white-label); CRS R49057 retrieval; Prince
 William ordinance text verification; LBNL Fig 4.4 per-architecture WUE
-transcription; quarterly source re-verification (first due ~Nov 2026).
+transcription; verify NY Responsible Data Center Development Act thresholds
+and the 2026 California/New Jersey bill details against chaptered text;
+re-pull BLS May 2025 wages for electrical engineers and database architects
+(still May 2024 in jobsroles); 2029/2030 PJM auction results (ran December
+2026, pending at review time); quarterly source re-verification (next due
+~March 2027).

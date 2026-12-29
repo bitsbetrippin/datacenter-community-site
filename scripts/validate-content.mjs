@@ -87,9 +87,43 @@ for (const item of realityCheck.items ?? []) {
   if (!item.verdict || !item.whatDataShows) errors.push(`realitycheck ${item.id}: missing verdict or whatDataShows`)
 }
 
+// v2.0: state dataset for the Model Builder
+const statesData = load('states.json')
+const meta = load('meta.json')
+const STATE_FIELDS = ['code', 'name', 'avgEffectivePropertyTaxRate', 'propertyTaxClass', 'taxesEquipmentBPP', 'dcSalesTaxExemption', 'residentialElecPrice', 'industrialElecPrice', 'climateZone', 'doeZone', 'sources']
+const TRI = ['yes', 'no', 'partial']
+const ZONES = ['cool', 'moderate', 'hot-dry', 'hot-humid']
+if (!Array.isArray(statesData.states) || statesData.states.length !== 51) {
+  errors.push(`states: expected 51 records (50 states + DC), got ${statesData.states?.length}`)
+}
+if (!statesData.asOf || !statesData.methodology) errors.push('states: missing asOf or methodology')
+const stateCodes = new Set()
+for (const s of statesData.states ?? []) {
+  for (const field of STATE_FIELDS) {
+    if (s[field] === undefined || s[field] === null || s[field] === '') errors.push(`state ${s.code ?? '?'}: missing ${field}`)
+  }
+  if (stateCodes.has(s.code)) errors.push(`state ${s.code}: duplicate code`)
+  stateCodes.add(s.code)
+  if (!TRI.includes(s.taxesEquipmentBPP)) errors.push(`state ${s.code}: invalid taxesEquipmentBPP`)
+  if (!TRI.includes(s.dcSalesTaxExemption)) errors.push(`state ${s.code}: invalid dcSalesTaxExemption`)
+  if (!ZONES.includes(s.climateZone)) errors.push(`state ${s.code}: invalid climateZone "${s.climateZone}"`)
+  if (!(s.avgEffectivePropertyTaxRate > 0.002 && s.avgEffectivePropertyTaxRate < 0.06)) {
+    errors.push(`state ${s.code}: property tax rate ${s.avgEffectivePropertyTaxRate} out of sane bounds`)
+  }
+  if (!(s.residentialElecPrice > 5 && s.residentialElecPrice < 60)) errors.push(`state ${s.code}: residential price out of bounds`)
+  if (!(s.industrialElecPrice > 3 && s.industrialElecPrice < 50)) errors.push(`state ${s.code}: industrial price out of bounds`)
+  for (const [k, v] of Object.entries(s.sources ?? {})) {
+    if (!factIds.has(v) && !/^https:\/\//.test(v)) errors.push(`state ${s.code}: source ${k} "${v}" is neither a fact id nor an https URL`)
+  }
+}
+if (!meta.lastReviewed || !/^\d{4}-\d{2}$/.test(meta.lastReviewed)) errors.push('meta: lastReviewed must be YYYY-MM')
+for (const fid of meta.whatsNew ?? []) {
+  if (!factIds.has(fid)) errors.push(`meta whatsNew: unknown fact "${fid}"`)
+}
+
 if (errors.length) {
   console.error(`✗ Content validation failed (${errors.length} problem${errors.length > 1 ? 's' : ''}):`)
   for (const e of errors) console.error('  - ' + e)
   process.exit(1)
 }
-console.log(`✓ Content valid: ${facts.length} facts, ${concerns.length} concerns, ${faqs.length} FAQs, ${caseStudies.length} case studies, ${rumorFacts.length} rumor-fact blocks, ${pareto.quantified.length + pareto.qualitative.length} pareto entries.`)
+console.log(`✓ Content valid: ${facts.length} facts, ${concerns.length} concerns, ${faqs.length} FAQs, ${caseStudies.length} case studies, ${rumorFacts.length} rumor-fact blocks, ${pareto.quantified.length + pareto.qualitative.length} pareto entries, ${statesData.states.length} state records (as of ${statesData.asOf}).`)

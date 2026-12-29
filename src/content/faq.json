@@ -115,7 +115,7 @@
       "power"
     ],
     "answer20w": "A market where the grid buys future power commitments. Data center demand has driven those prices sharply higher.",
-    "answer100w": "In regions like PJM (13 states), the grid operator runs auctions paying power plants to be available in future years. When demand grows faster than supply, auction prices rise, and those costs flow into everyone's bills. PJM's independent market monitor attributed $29.4 billion of $63.6 billion in recent capacity costs, about 46 percent, to data center load, and prices jumped from $28.92 to a record $329.17 per megawatt-day across successive auctions. This is the clearest documented channel by which data center growth has raised household costs, and it operates regionally, whether or not the facility is in your town.",
+    "answer100w": "In regions like PJM (13 states), the grid operator runs auctions paying power plants to be available in future years. When demand grows faster than supply, auction prices rise, and those costs flow into everyone's bills. PJM's independent market monitor attributed $29.4 billion of $63.6 billion in recent capacity costs, about 46 percent, to data center load, and prices jumped from $28.92 per megawatt-day to the administrative price cap in three straight record auctions ($329.17, then $333.44, then $325.00, the last two capped with supply falling short of the reliability requirement). This is the clearest documented channel by which data center growth has raised household costs, and it operates regionally, whether or not the facility is in your town.",
     "factIds": [
       "pjm-imm-capacity-attribution",
       "pjm-capacity-price-record"
@@ -301,7 +301,7 @@
       "water"
     ],
     "answer20w": "The leaders are, by company-reported numbers: closed-loop designs and falling water intensity. The industry average lags behind.",
-    "answer100w": "By their own reporting, the largest operators are improving. Microsoft reports fleet water intensity fell from 0.49 to 0.27 liters per kilowatt-hour since 2021, and since August 2024 its standard new design uses closed-loop chip-level cooling that eliminates evaporative water use entirely. Google reports consuming 8.1 billion gallons in 2024 while replenishing about 64 percent, with a pledge to replenish more than it consumes by 2030. Treat these as company-reported claims, not independent findings, and note they describe new builds by the richest operators; the question for your project is which design it will actually use.",
+    "answer100w": "By their own reporting, the largest operators are improving. Microsoft reports fleet water intensity fell from 0.49 to 0.27 liters per kilowatt-hour since 2021, and since August 2024 its standard new design uses closed-loop chip-level cooling that eliminates evaporative water use entirely. Google reports replenishing about 78 percent of its freshwater consumption in 2025, up from 64 percent, while its absolute consumption rose about 35 percent in the same year to 10.9 billion gallons: efficiency and growth pulling in opposite directions. Treat these as company-reported claims, not independent findings, and note they describe new builds by the richest operators; the question for your project is which design it will actually use.",
     "factIds": [
       "microsoft-wue",
       "microsoft-zero-water-design",
@@ -544,7 +544,7 @@
       "taxes"
     ],
     "answer20w": "Potentially a lot, mostly from taxes on the equipment inside. Loudoun County budgets hundreds of millions annually.",
-    "answer100w": "Where local taxes apply to data center property and equipment, revenue can be transformative. Loudoun County, Virginia budgeted $794.8 million from data center computer-equipment personal property tax alone for FY2026, with data centers providing roughly 42 percent of local tax funding. Virginia's statewide audit found $733 million flowing to Loudoun and $110 million to Prince William County in a single year. Two cautions: the big money comes from taxing the servers, which not every state allows, and revenue share ranged from under 1 percent to 31 percent across Virginia's own mature markets. Your deal's structure determines which end you get.",
+    "answer100w": "Where local taxes apply to data center property and equipment, revenue can be transformative. Loudoun County, Virginia budgeted $794.8 million from data center computer-equipment personal property tax for FY2026 and proposed $879.1 million for FY2027, with data centers providing roughly 42 percent of local tax funding. Virginia's statewide audit found $733 million flowing to Loudoun and $110 million to Prince William County in a single year. Two cautions: the big money comes from taxing the servers, which not every state allows, and revenue share ranged from under 1 percent to 31 percent across Virginia's own mature markets. Your deal's structure determines which end you get.",
     "factIds": [
       "loudoun-dc-ppt-fy26",
       "jlarc-local-revenue"
@@ -1390,10 +1390,11 @@
       "trust"
     ],
     "answer20w": "Both outcomes exist: entrenched host communities keep expanding, while national sentiment has swung sharply toward opposition.",
-    "answer100w": "The record contains both satisfied and regretful hosts. Virginia's statewide audit found data centers deliver substantial economic and fiscal benefits to hosting localities, and its biggest host counties have continued approving projects for decades, which is its own evidence. Yet sentiment nationally has moved fast the other way: polled opposition to a nearby data center jumped from 42 to 71 percent of registered voters in about nine months. The pattern in the case record: communities that negotiated enforceable terms and taxed the equipment tend to defend their decision; those surprised by noise, secrecy, or weak deals become the cautionary tales driving the backlash.",
+    "answer100w": "The record contains both satisfied and regretful hosts. Virginia's statewide audit found data centers deliver substantial economic and fiscal benefits to hosting localities, and its biggest host counties have continued approving projects for decades, which is its own evidence. Yet sentiment nationally has moved fast the other way: polled opposition to a nearby data center rose from 42 to 75 percent of registered voters in roughly a year, and in November 2026 voters passed 44 of 47 local ballot measures restricting data centers. The pattern in the case record: communities that negotiated enforceable terms and taxed the equipment tend to defend their decision; those surprised by noise, secrecy, or weak deals become the cautionary tales driving the backlash.",
     "factIds": [
       "jlarc-two-sided",
-      "embold-heatmap-swing"
+      "embold-heatmap-swing",
+      "ballot-wave-2026"
     ]
   },
   {
@@ -1463,6 +1464,50 @@
       "spotsylvania-permit-conditions",
       "aep-ohio-tariff",
       "lancaster-cba"
+    ]
+  },
+  {
+    "id": "faq-can-voters-stop",
+    "question": "Can voters actually stop a data center?",
+    "concernTags": [
+      "trust",
+      "landuse"
+    ],
+    "answer20w": "Yes, increasingly. In November 2026, 44 of 47 local ballot measures restricting data centers passed, and projects withdrew.",
+    "answer100w": "The November 2026 elections made this concrete: 44 of 47 tracked local measures restricting data centers passed, every Ohio community that voted approved restrictions, and Piqua, Ohio recalled three commissioners over a previously approved project. Within days, one developer withdrew a 317 MW campus. Across 2026, 62 percent of the 232 US projects that were paused, canceled, or withdrawn cited local opposition or moratoria. Two honest caveats: ballot measures vary in legal durability (some are advisory, and litigation follows the binding ones), and a well-drafted moratorium matters more than a passed one, as Spartanburg County's under-65 MW approvals showed.",
+    "factIds": [
+      "ballot-wave-2026",
+      "ohio-ballot-sweep-2026",
+      "modo-attrition-2026",
+      "spartanburg-moratorium-2026"
+    ]
+  },
+  {
+    "id": "faq-states-cutting-breaks",
+    "question": "Are states starting to cut back on data center tax breaks?",
+    "concernTags": [
+      "taxes"
+    ],
+    "answer20w": "Some are. Maine repealed its exemption in 2026; several states paused programs; others expanded them. The map is diverging.",
+    "answer100w": "For the first time, 2026 produced real retrenchment: Maine fully repealed its data center sales tax exemption, Nebraska closed program access, North Carolina ended its electricity exemption, and Illinois, Ohio, Massachusetts, and Arizona paused new awards. New York went furthest, removing exemptions for facilities of 20 MW or more and requiring community benefit agreements with payments of at least $1 million per megawatt at 36 MW and up. At the same time Kansas, Utah, Kentucky, and Arkansas created or expanded programs. Roughly 35 states still exempt data center equipment. The takeaway for any community: the deal terms are negotiable, and the direction of travel is toward conditions.",
+    "factIds": [
+      "cbpp-subsidy-scaleback-2026",
+      "ntu-exemptions-2026",
+      "ny-responsible-dc-act"
+    ]
+  },
+  {
+    "id": "faq-large-load-tariff",
+    "question": "What is a \"large load tariff,\" and does my state have one?",
+    "concernTags": [
+      "power"
+    ],
+    "answer20w": "A rate structure making big facilities commit to paying for the grid they request. 27 states had one by late 2026.",
+    "answer100w": "A large load tariff is a special rate class for very big electricity customers, built to protect everyone else: minimum bills whether or not the facility materializes, long contract terms, and exit fees. They exist because speculative requests were forcing grids to plan (and everyone to pay) for demand that never showed up. The evidence they work: after AEP Ohio required large customers to pay for at least 85 percent of requested power, its queue fell from 30 GW to 5.6 GW. Virginia's version (14-year contracts) takes effect in 2027. By November 2026, 27 states had approved at least one, with 6 more pending. Ask your utility commission which rules apply before any approval.",
+    "factIds": [
+      "eei-large-load-tariffs-2026",
+      "aep-ohio-queue-drop",
+      "virginia-gs5-rate-class"
     ]
   }
 ]

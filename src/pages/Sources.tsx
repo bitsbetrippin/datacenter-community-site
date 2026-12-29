@@ -21,7 +21,19 @@ const tiers: (SourceTier | 'all')[] = [
 
 export function Sources() {
   const [tier, setTier] = useState<SourceTier | 'all'>('all')
-  const shown = tier === 'all' ? facts : facts.filter((f) => f.tier === tier)
+  const [query, setQuery] = useState('')
+  const [newestFirst, setNewestFirst] = useState(false)
+  const q = query.trim().toLowerCase()
+  let shown = tier === 'all' ? facts : facts.filter((f) => f.tier === tier)
+  if (q) {
+    shown = shown.filter(
+      (f) =>
+        f.claim.toLowerCase().includes(q) ||
+        f.sourceOrg.toLowerCase().includes(q) ||
+        f.sourceTitle.toLowerCase().includes(q)
+    )
+  }
+  if (newestFirst) shown = [...shown].sort((a, b) => b.pubDate.localeCompare(a.pubDate))
 
   return (
     <div className="space-y-6">
@@ -34,6 +46,26 @@ export function Sources() {
           date, methodology notes, and caveats. Filter by who produced the research.
         </p>
       </header>
+
+      <div className="flex flex-wrap items-center gap-3">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search claims, organizations, titles..."
+          aria-label="Search fact records"
+          className="w-full max-w-md rounded-lg border border-[color:var(--color-hairline)] bg-surface p-2.5 text-sm text-ink placeholder:text-ink-muted"
+        />
+        <label className="flex items-center gap-2 text-sm text-ink-secondary">
+          <input
+            type="checkbox"
+            checked={newestFirst}
+            onChange={(e) => setNewestFirst(e.target.checked)}
+            className="accent-[color:var(--color-brand)]"
+          />
+          Newest first
+        </label>
+      </div>
 
       <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by source type">
         {tiers.map((t) => (
@@ -53,7 +85,7 @@ export function Sources() {
       </div>
 
       <p className="text-sm text-ink-muted">
-        {shown.length} of {facts.length} fact records · growing with every research wave
+        {shown.length} of {facts.length} fact records · last quarterly review December 2026
       </p>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
