@@ -53,6 +53,12 @@ anything. Companion docs: `docs/REQUIREMENTS.md` (what this site must be),
   unified state-aware tool (the Tools page); the four v1 calculators remain
   as concern-page embeds and must stay consistent with the builder's
   constants.
+- `public/archive/` holds earlier editions as frozen static builds, served at
+  `/datacenters/archive/<edition>/` (v1 = v1.2.4, August 2026). They are
+  historical records: never edit, restyle, or re-research them, and keep the
+  validator, linter, and dash check pointed at `src/` only. The worker
+  (`cloudflare/worker.js`) lists the editions; `docs/ARCHIVE.md` has the
+  steps for archiving the current edition at the next major refresh.
 - Accessibility: 4-level font scale via `:root[data-fontscale]`, dark mode via
   `[data-theme="dark"]` (a selected palette, not an auto-flip), hover
   affordance ring on interactive elements, reduced-motion handling on

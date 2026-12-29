@@ -1,5 +1,27 @@
 # Changelog
 
+## v2.0.1 (2026-12-28)
+
+Deployment release: the previous edition is archived instead of overwritten.
+
+- Archive: v1.2.4, the August 2026 edition, stays online as a frozen static
+  build at `/datacenters/archive/v1/` (files in `public/archive/v1/`). It was
+  built from commit 827c7e0 with three changes only: the base path, an
+  "archived edition" notice at the top of every page that links back to the
+  current edition, and a noindex tag so search engines keep pointing at the
+  current figures. Process for the next edition: `docs/ARCHIVE.md`.
+- About: new "Earlier editions" section; the footer links to the archive.
+- Worker: deep links inside an archived edition fall back to that edition's
+  own index, and `/datacenters/archive` redirects to the newest archive.
+- Worker fix: a deep link to the current edition (for example a shared Model
+  Builder configuration) was answered with a redirect to the home page when
+  the worker was reached directly on workers.dev, which also dropped the
+  query string. The fallback now returns the app shell itself. Traffic
+  through bitsbetrippin.io was not affected because the main site follows
+  the redirect.
+- Lint: oxlint skips the frozen archive bundle and build output; `.wrangler`
+  (local dev state) is git-ignored.
+
 ## v2.0.0 (2026-12-28)
 
 The December 2026 major release: a full quarterly data refresh plus the
