@@ -21,6 +21,11 @@ Deployment release: the previous edition is archived instead of overwritten.
   the redirect.
 - Lint: oxlint skips the frozen archive bundle and build output; `.wrangler`
   (local dev state) is git-ignored.
+- Correction: fact record `taxfoundation-tpp-2025` said fourteen states
+  "plus DC" do not tax business equipment. The Tax Foundation counts DC
+  among the jurisdictions that tax it above a de minimis exemption, which is
+  also how `states.json` already classified DC (partial). The record now
+  reads 14 states with no tax, 16 partial (15 states and DC), 21 broad.
 
 ## v2.0.0 (2026-12-28)
 
