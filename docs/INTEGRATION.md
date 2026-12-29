@@ -66,6 +66,14 @@ Legacy alternatives kept in the repo: `cloudflare/datacenters-proxy-worker.js`
 (only needed if the site ever moves to a classic Pages project) and the Azure
 Static Web Apps workflow in `.github/workflows/`.
 
+## Archived editions (v2.0.1)
+
+Earlier editions ship inside this worker as frozen static builds under
+`/datacenters/archive/<edition>/`, so the main site's `/datacenters/*` proxy
+serves them with no extra routing. The main site carries one content-stream
+card for the current edition (`/datacenters/`) and one for each archived
+edition. See `docs/ARCHIVE.md`.
+
 ## Theming to BitsBeTrippin brand
 
 All colors are CSS custom properties in `src/styles/index.css` (`@theme` block

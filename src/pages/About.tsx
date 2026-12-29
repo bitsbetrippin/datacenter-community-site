@@ -52,6 +52,28 @@ export function About() {
       </section>
 
       <section className="rounded-xl border border-[color:var(--color-hairline)] bg-surface p-5">
+        <h2 className="font-semibold text-ink">Earlier editions</h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+          When the data is refreshed, the previous edition is not overwritten and
+          forgotten. It is kept online exactly as it was published, so you can compare what
+          this site said then with what it says now. Archived editions are frozen: their
+          figures are not updated, and each page is marked as archived.
+        </p>
+        <p className="mt-3 text-sm leading-relaxed">
+          <a
+            className="font-semibold text-brand underline underline-offset-2 hover:opacity-80"
+            href={`${import.meta.env.BASE_URL}archive/v1/`}
+          >
+            August 2026 edition (v1.2.4)
+          </a>
+          <span className="text-ink-secondary">
+            : 116 fact records, 109-question FAQ, 11 case studies, and the four original
+            calculators.
+          </span>
+        </p>
+      </section>
+
+      <section className="rounded-xl border border-[color:var(--color-hairline)] bg-surface p-5">
         <h2 className="font-semibold text-ink">The integrity rules every page follows</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-secondary">
           <li>No unattributed statistics: every number links to its original source.</li>

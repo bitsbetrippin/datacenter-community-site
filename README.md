@@ -1,6 +1,6 @@
 # Data Centers, Answered With Data
 
-**Current version: v2.0.0** · [Changelog](CHANGELOG.md) ·
+**Current version: v2.0.1** · [Changelog](CHANGELOG.md) ·
 **Live:** [bitsbetrippin.io/datacenters](https://www.bitsbetrippin.io/datacenters/) ·
 [Preview (workers.dev)](https://datacenter-community-site.bitsbetrippin.workers.dev/datacenters/)
 
@@ -52,6 +52,9 @@ were independently validated against the original project brief; see
   evidence base
 - Accessibility: 4-level text-size control, dark mode, keyboard support,
   reduced-motion handling
+- **Earlier editions**: when the data is refreshed, the previous edition is
+  kept online as a frozen archive. The August 2026 edition (v1.2.4) is at
+  [bitsbetrippin.io/datacenters/archive/v1/](https://www.bitsbetrippin.io/datacenters/archive/v1/)
 
 ## Versioning
 

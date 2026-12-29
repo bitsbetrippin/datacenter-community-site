@@ -117,6 +117,15 @@ export function Layout() {
             re-verified quarterly. This field moves fast, so check publication dates on any
             figure you quote.
           </p>
+          <p className="mt-2 text-xs text-ink-muted">
+            Earlier editions:{' '}
+            <a
+              className="underline underline-offset-2 hover:text-ink"
+              href={`${import.meta.env.BASE_URL}archive/v1/`}
+            >
+              August 2026 (v1.2.4, archived)
+            </a>
+          </p>
         </div>
       </footer>
     </div>
