@@ -1,5 +1,65 @@
 # Changelog
 
+## v2.0.0 (2026-12-28)
+
+The December 2026 major release: a full quarterly data refresh plus the
+state-aware Model Builder. Specification: `docs/V2-UPDATE-BRIEF.md`.
+
+### The Model Builder (new flagship tool)
+- One unified tool replaces the four separate calculators on the Tools page
+  (now "Builder" in the nav): pick any US state, size the facility (50 MW to
+  1 GW), choose cooling, power architecture, and setback, and watch land,
+  electricity, water, noise, jobs, and year-1 local tax revenue update
+  together. Configurations are URL-encoded and shareable; three presets.
+- New sourced 51-state dataset (`src/content/states.json`, as of 2026-12):
+  effective commercial property tax rates (Lincoln Institute 50-state study),
+  business equipment (BPP) tax treatment (Tax Foundation), data center sales
+  tax exemption status with thresholds (NTU 2026 survey, cross-checked),
+  EIA state electricity prices (Oct 2026), DOE/PNNL climate zones for water
+  modeling, plus market and legislation notes for key states.
+- Tax outputs are explicitly state-average estimates with a "show the math"
+  drawer stating every assumption and limit; equipment revenue renders as a
+  range in partial-BPP states and zero in no-BPP states. County-level rates
+  remain on the backlog by design.
+- Concern pages (power, water, noise, taxes, jobs, land use, construction)
+  link into the Builder with the matching output highlighted; the v1
+  single-topic calculators remain embedded on concern pages.
+- `scripts/validate-content.mjs` now enforces the state dataset: 51 complete
+  records, enum and bounds checks, and every source resolving to a fact
+  record or https URL.
+
+### Research wave 8: quarterly data refresh (first review, December 2026)
+- 34 new fact records (116 to 150) covering late-2026 developments, with
+  negative and positive findings kept side by side per the site's rules:
+  record H1 2026 absorption and ~$720-740B hyperscaler capex alongside 232
+  projects (66+ GW) paused or canceled with 62% citing local opposition;
+  PJM's two newest capacity auctions clearing at the cap; the Dallas Fed
+  wholesale price study; 27 states with large load tariffs; the November 2026
+  ballot wave (44 of 47 restrictive measures passed); New York's Responsible
+  Data Center Development Act; Pew's 2026 polling; BLS May 2025 wages; the
+  2026 sustainability report WUEs for all four hyperscalers (company-reported).
+- 14 existing facts updated to newest editions (EPRI 2026, Uptime 2026
+  survey, Loudoun FY2027 budget, Google/Microsoft water, Embold third wave,
+  PJM series), and 5 dead source URLs repaired. All 150 fact URLs re-checked.
+- 3 new case studies: the Ohio ballot sweep and recall, Spartanburg County's
+  under-threshold approvals, and New York's moratorium-to-statute arc (11 to
+  14 total).
+- FAQ: 3 new questions (ballot power, states cutting tax breaks, large load
+  tariffs) and 4 answers refreshed with current figures (109 to 112).
+- Reality Check: 2 new promoter-side claims tested ("opposition is a fringe",
+  "every announced gigawatt is coming") (10 to 12 items).
+- Jobs role matrix updated to BLS May 2025 medians.
+
+### Site modernization
+- Home: "Data current as of" freshness badge, a "What changed in late 2026"
+  strip of the headline findings, and a Model Builder callout.
+- Sources: text search and newest-first sort added to the tier filter.
+- About: new "How we keep the data current" section describing the quarterly
+  re-verification cycle.
+- Footer counts now computed from the content layer (no more stale totals);
+  `src/content/meta.json` carries the last-review date shown site-wide.
+- New `scripts/linkcheck.mjs` for the quarterly URL re-verification.
+
 ## v1.2.4 (2026-08-17)
 
 - About: new "Audit the site itself" section at the top linking to the

@@ -6,7 +6,7 @@
  * see docs/REQUIREMENTS.md for the ask-to-implementation mapping.
  */
 import { Link } from 'react-router-dom'
-import { concerns, facts } from '../content'
+import { concerns, facts, contentMeta } from '../content'
 import { ConcernCard } from '../components/ConcernCard'
 import { FactCard } from '../components/FactCard'
 import { ParetoChart } from '../components/ParetoChart'
@@ -15,6 +15,10 @@ import { RealityCheck } from '../components/RealityCheck'
 export function Home() {
   const featured = ['lbnl-2023-share', 'gallup-2026-oppose-71', 'jlarc-two-sided']
   const featuredFacts = facts.filter((f) => featured.includes(f.id))
+  const whatsNew = contentMeta.whatsNew
+    .map((id) => facts.find((f) => f.id === id))
+    .filter((f): f is NonNullable<typeof f> => Boolean(f))
+  const reviewed = new Date(contentMeta.lastReviewed + '-15').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 
   return (
     <div className="space-y-12">
@@ -30,6 +34,45 @@ export function Home() {
           links to its original source: government studies, independent research, and
           industry numbers clearly labeled as industry numbers.
         </p>
+        <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-full border border-[color:var(--color-hairline)] bg-surface px-3 py-1 text-xs font-medium text-ink-secondary">
+          <span className="h-2 w-2 rounded-full bg-[color:var(--color-status-good)]" aria-hidden="true" />
+          Data current as of {reviewed} · sources re-verified quarterly
+        </p>
+      </section>
+
+      {/* What's new in the data */}
+      <section aria-labelledby="whatsnew-heading">
+        <h2 id="whatsnew-heading" className="text-xl font-bold text-ink">
+          What changed in late 2026
+        </h2>
+        <p className="mt-1 text-sm text-ink-secondary">
+          This field moves fast, in both directions at once. The freshest headline findings,
+          each with its source.
+        </p>
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {whatsNew.map((f) => (
+            <FactCard key={f.id} fact={f} />
+          ))}
+        </div>
+      </section>
+
+      {/* Model Builder callout */}
+      <section aria-label="Model Builder">
+        <Link
+          to="/tools"
+          className="group block rounded-xl border-2 border-[color:var(--color-brand)] bg-surface p-5 transition-shadow hover:shadow-md"
+        >
+          <p className="text-sm font-bold uppercase tracking-wide text-brand-deep">New: the Model Builder</p>
+          <p className="mt-2 text-lg font-bold text-ink">
+            Design a hypothetical data center for your state and see what it actually means.
+          </p>
+          <p className="mt-1 text-sm text-ink-secondary">
+            Pick any US state, size the facility, choose the cooling and power design, and
+            watch land, electricity, water, noise, jobs, and state-average tax revenue all
+            update together, with the math and sources one click away.
+          </p>
+          <p className="mt-2 text-sm font-medium text-brand group-hover:text-brand-deep">Open the Model Builder →</p>
+        </Link>
       </section>
 
       {/* Pareto */}

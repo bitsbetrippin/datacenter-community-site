@@ -7,11 +7,12 @@
  */
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
+import { facts, faqs, contentMeta } from '../content'
 
 const nav = [
   { to: '/', label: 'Home', end: true },
+  { to: '/tools', label: 'Builder', end: false },
   { to: '/faq', label: 'FAQ', end: false },
-  { to: '/tools', label: 'Tools', end: false },
   { to: '/tour', label: 'Tour', end: false },
   { to: '/case-studies', label: 'Cases', end: false },
   { to: '/trade-offs', label: 'Trade-offs', end: false },
@@ -110,10 +111,11 @@ export function Layout() {
             industry itself. Where evidence is mixed, we show the disagreement.
           </p>
           <p className="mt-3 text-xs text-ink-muted">
-            v1.0 · A BitsBeTrippin project, built with Claude support · 106 sourced fact
-            records · 109-question FAQ · 20 acceptance strategies · Sources re-verified
-            quarterly; this field moves fast, so check publication dates on any figure
-            you quote.
+            v2.0 · A BitsBeTrippin project, built with Claude support · {facts.length} sourced
+            fact records · {faqs.length}-question FAQ · 51-state Model Builder dataset · 20
+            acceptance strategies · Data last reviewed {contentMeta.lastReviewed}; sources
+            re-verified quarterly. This field moves fast, so check publication dates on any
+            figure you quote.
           </p>
         </div>
       </footer>

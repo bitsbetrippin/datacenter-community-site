@@ -112,6 +112,19 @@ export interface TimelineStage {
 
 export const playbook = playbookData as { strategies: Strategy[]; timeline: TimelineStage[] }
 
+// v2.0 content
+import statesData from './states.json'
+import metaData from './meta.json'
+import type { StatesData, StateRecord } from './types'
+
+export const statesContent = statesData as StatesData
+export const states = statesContent.states as StateRecord[]
+export const contentMeta = metaData as { lastReviewed: string; whatsNew: string[] }
+
+export function stateByCode(code: string): StateRecord | undefined {
+  return states.find((s) => s.code === code)
+}
+
 export function factById(id: string): FactRecord | undefined {
   return facts.find((f) => f.id === id)
 }
